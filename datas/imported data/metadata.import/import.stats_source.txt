@@ -1,0 +1,9 @@
+Data file name: raw_stats.csv
+
+source: This was found in steam where they show charts of games. It was imported by scraping.
+
+url:"https://steamcharts.com/app/1630#48h"
+
+date access: December 4, 2026
+
+Import script: scripts/import.qmd

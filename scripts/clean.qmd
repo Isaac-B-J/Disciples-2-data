@@ -1,0 +1,44 @@
+---
+title: "clean"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+library(dplyr)
+library(readr)
+library(stringr)
+library(tidyr)
+```
+
+You can add options to executable code like this
+
+```{r}
+new_stats <- raw_stats |>
+  # rename Month from raw_stats to date
+  rename(date = 'Month')
+fix_leaderboard <- leaderboard |>
+  # change the leaderboard date column which removes the all dashes
+  mutate(date = leaderboard$date, date = str_replace_all(date, '-', ' ')) |>
+  # change from year month day to month year
+  mutate(date = format(as.Date(date, format = "%Y %m %d"), "%B %Y"))
+combined <- fix_leaderboard |>
+  # Join fix_leaderboard and new_stats to make a new data frame
+  left_join(new_stats, by = join_by(date))
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+write.csv(fix_leaderboard, "fix_leaderboard.csv")
+write.csv(new_stats, "new_stats.csv")
+write.csv(combined, "combined.csv")
+```

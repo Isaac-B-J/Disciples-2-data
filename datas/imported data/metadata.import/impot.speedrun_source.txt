@@ -1,0 +1,9 @@
+Data file name: leaderboard.csv
+
+Source: This data file came from the speedrun website. It was imported by API.
+
+url: 'https://www.speedrun.com/api/v1/leaderboards/disciples_ii_rise_of_the_elves/category/wdm6394k?embed=players'
+
+date access: December 5, 2026
+
+Import script: scripts/import.qmd

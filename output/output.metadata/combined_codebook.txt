@@ -1,0 +1,36 @@
+Cookbook of the combined.csv file.
+
+Decription of each column of what they represent and what type of column it is.
+8 variables, 7 observations
+
+1. place
+type: integer
+description: the places the players are for speedrunning at least of what was recorded.
+
+2. players
+type: character
+description: the name of the players who speedrun
+
+3. time_seconds
+type: integer
+description: the amount of time in seconds they took to complete the speedrun
+
+4. date
+type: character
+description: the month and year when the speedruns occured
+
+5. Avg. Players
+type: number
+description: the average amount players per day per month
+
+6. Gain
+type: character
+description: how much the average changes per month
+
+7. % Gain
+type: character
+description: how much the average changes per month in percentage
+
+8. Peak Players
+type: integer
+description: The maximum amount of players there was at one time per month

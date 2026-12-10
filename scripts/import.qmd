@@ -1,0 +1,68 @@
+---
+title: "Disciples 2 import"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+#| label: packages
+library(tidyverse)
+library(rvest)
+library(dplyr)
+library(jsonlite)
+library(httr2)
+library(tidyr)
+```
+
+```{r}
+# request the data, API version 
+request_speedrun <- request('https://www.speedrun.com/api/v1/leaderboards/disciples_ii_rise_of_the_elves/category/wdm6394k?embed=players') 
+# sends the request 
+leaderboard_response <- req_perform(request_speedrun) #changes the file into a JSON file 
+leaderboard_json <- resp_body_string(leaderboard_response) 
+# turns JSON into R lists and values 
+speedrun <- parse_json(leaderboard_json) 
+# takes the data element from the speedrun object and brings it to a new object called leaderboard_data 
+leaderboard_data <- speedrun[['data']] 
+# calls the ids of the players from the run which eventually is called from leaderboard_data 
+player_ids <- sapply(leaderboard_data$runs, function(x) x$run$players[[1]]$id) 
+# requests the names that match with the data's id
+ players_names <- sapply(player_ids, function(id) {user_data <- request(paste0( "https://www.speedrun.com/api/v1/users/",id)) |> req_perform() |> resp_body_json() 
+
+user_data$data$names$international}) 
+# we build a data frame with these columns of the leaderboard_data object. 
+ leaderboard <- tibble(place = sapply(leaderboard_data$runs, function(x) x$place),players = unname(players_names),   time_seconds = sapply(leaderboard_data$runs, function(x) x$run$times$primary_t), date = sapply(leaderboard_data$runs, function(x) x$run$date))
+```
+
+You can add options to executable code like this
+
+```{r}
+#| label: Scraping a website
+# requests the data to scrape
+stats_url <- "https://steamcharts.com/app/1630#48h"
+# makes a table from the data we got from the website
+raw_stats <- stats_url |> 
+  read_html() |>
+  html_table() |>
+  purrr::pluck(1)
+# shows a few row of the raw_stats object
+glimpse(raw_stats)
+# arranges the object by descending order of the "Peak Players"
+raw_stats |>
+  arrange(desc('Peak Players'))
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+write.csv(raw_stats, "raw_stats.csv")
+write.csv(leaderboard, "leaderboard.csv")
+```
